@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martin Pisacic — Portfolio</title>
+<meta name="description" content="Portfolio of Martin Pisacic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+</head>
+<body>
+
+<!-- ============================================================
+     THE MONITOR
+     ============================================================ -->
+<div class="room">
+  <div class="monitor" id="monitor">
+    <div class="bezel">
+      <div class="screen" id="screen">
+
+        <!-- ---------- Layer 1: the terminal ---------- -->
+        <div class="terminal" id="terminal">
+          <div class="term-scroll" id="termScroll">
+            <div class="term-out" id="termOut"></div>
+
+            <!-- Claude-Code-style prompt box -->
+            <div class="prompt-box" id="promptBox" hidden>
+              <span class="prompt-caret">&gt;</span>
+              <span class="prompt-input" id="promptInput" role="textbox" aria-label="Ask anything"></span><span class="cursor" id="cursor"></span>
+              <span class="prompt-ghost" id="promptGhost">Ask me anything…</span>
+            </div>
+            <div class="prompt-hint" id="promptHint" hidden>
+              <span>type a question and press <kbd>enter</kbd></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ---------- Layer 2: HAL ---------- -->
+        <div class="hal" id="hal" aria-hidden="true">
+          <div class="hal-plate">
+            <div class="hal-lens">
+              <div class="hal-halo"></div>
+              <div class="hal-iris"></div>
+              <div class="hal-pupil"></div>
+              <div class="hal-spec"></div>
+            </div>
+          </div>
+          <p class="hal-line" id="halLine"></p>
+        </div>
+
+        <!-- ---------- Layer 2b: the face on the tube, once HAL is done.
+             Filled at runtime from the portrait in the portfolio below, so
+             the art itself lives in exactly one place. ---------- -->
+        <div class="photo" id="photo" hidden aria-hidden="true">
+          <pre class="photo-art" id="photoArt"></pre>
+        </div>
+
+        <!-- ---------- Layer 3: the portfolio ---------- -->
+        <main class="site" id="site" tabindex="-1" hidden>
+
+          <header class="site-head">
+            <div class="site-id">
+              <!-- EDIT: your name + one-line title -->
+              <h1>Martin Pisačić</h1>
+              <p class="tagline">Fullstack Engineer — building things that matters</p>
+              <p class="sys-note">recovered from <span>/dev/hal9000</span> · terminal unavailable</p>
+            </div>
+            <!-- portrait, rendered to a phosphor character ramp.
+                 regenerate with scratchpad/ascii_portrait.py -->
+            <pre class="portrait" aria-hidden="true">            ,,:.          .. ..,:;...,,,          ...,;=;;..,;;,.,,,,. ...
+            ,...       .,,.,;:::,,:::,...        .   .;==;,.:;=::::::,,,:.
+..          .,,.      ,:,:;:,:;;;;:::::,..              .,,,;=;;;=;;;;;::,
+....        .,,.   .,;,,,,..,,,,   ...,:::,....            .,,;++++===;;;,
+..          . ... ,,,:,   .               ..,,.....            ,;====;::,,
+,,.         . ..:,. ..,                                         :;=;;::,.
+,,..       ...,.;,                                           ...,;;:.
+,,,..    . ..:;,...      ,:::::::::::,,.                         ,,,  ..,,.
+,::,. . ...,,:;,      ,=+*#%%#**+++++++=;::,,,,,...       ...... .:....,,.
+::,,,...,.,;::=;;:..=+*#%@@@@@@##********++===;;:::::,..        .,:;:;,,.          .
+:;::,..,,:;:,===::+#**#%@@@@@@@@%%%##*******++++==;;;:::::,==;    .,,,.....    .
+;;::,.,:;;. ,;,,=%%**#%@@@@@@@@@@@%%###*********+++=+=;::+;%+=*,*+:++;;:.. ..  .
+;;;;:,;+;,;==;+#@%#*%%%@@@@@%%%%%%%############****+*+==;;;*****+*;;::**:..=;:,...
+:;;=;==:+,=*:*##%@##%%%@@@@%%@@@@%%%%##########****+++++==:;====,..,.,,;=::=;;;:;::;
+..;=;+;:+:=*,+%%@%##%%@@@@@@@@@@@@@@%%%##########*++++++==;=+++++;,:;...;;:,..,:,.,:
+:.,;:..,,;=,,=*#%###%%@@@@@@@@@@@@@@%%%%#########***++===;;=+=+===::;;,. ,,..,.,....
+  ,:    ,=;.,=*#%**#%%@@@@@@@@%%%%%%####%#%%%%#####%#*+==;;;+;;;;;,  ;    ,,.,,:,,,,
+ .;    ,,=; .+**%*#%@@@@@@%%%%%%%%%%######%%%%%%%%%@%**++=;;=;::=+;  :.   .:.....:;;
+ :.    ,:;, ;#**#%%@@@@@@%%@@%%%@@%%%%%%%%@@@@@@@%%%%#**++=;+;::=#=  ;;    ,:.,..==+
+..     ::. .##**@@@@@@@@@@@@@@@@@@@@@@@@@@%@@@%@%%%%%#####***=;;;**..;=,   .:::,,=++
+           =%*#@@#%%#%%*##***++*####%%%%%%#%@%#%%%######*#####+==+#;.:;     ;++=;==+
+ ;=  . ,+  *%#@@+;=;;=;;:.      ,:=***##%#*##**=;:.  ..:;===;;:=*+#; ,=     .;:,:===
+:=; =#.+;  #%%@*;;;=====;;:,.....,:=++###**++;,        ,:,,,,,..=@#:         ;. ,=++
+,:. :. ;. ,%#**;;;:,,,...,,. . ....,;*%@@%*+,       .,,:,,,,,:===#*,      ...,..,;++
+.=. .  ,  =@*+;::,   .=.  . .+,,:=::;*%%%#+;   ...:: ,.       ,=;;+:       ..,..,=++
+.;  .  ,  *%**#*;:=+::++:==;==;;+#+;=*#@%#+,  ;+:;=+,:...=; .  .,:=;      ;=,;..,;++
+ ,     ,  ##**%@#+=+=;;;;===;:;=**=+*#%@##+,  ,+=,,:==:::,,;;;:,:++=      ==.,,.,=++
+ .  .  . :#*++#@@%#***+****+++*##****#@@##+,,,.,;=;;==:;::,:::;;,;;;      +;..:.,=++
+    ,  . =@#+*##@@@%#+**###*#%%%*****#@@##+,,:::=+++++++++;;;=;=;;=+.     =, .:.,===
+ :  .. . .@*;+##%%%%%#***##%%%%#****#*%###+:.,;;=++*++++==;;;;++;;+*.        ,:,,===
+ :.       ##=+*#%%%%@@%%%%%@%%%%#*+%@@@@%#+;:,:;;=+**********#+;;=##     ,,  ,,,,:::
+ .,       +%+***###@@@@@@@@@%%%#+*@@@@@@%#+=+:::==+***#*%%#**#+=;*@=     +:  :,,...
+  .       ;#+++++**#%@@@@@@@%@%*@@@#%@@@@%*===+;;+++****##*+*+===%%.    ,+  .::;:..
+.         :*+++===+*#%%%%@@@%%*#%*+;=+*##*+:,=++:+*******+==;==;+@*     =:  ,,::,..,
+,. . .    ,+++***+=+**#%%%%%%%#+:,. .,:::,.  .,,:+###***+==;;=:=**;   . ,  :,,:,,...
+,:,,  :   .=+=*##*****#%%##%@@@#=,,,..,,..     ,:=+*#**++==:;=====.  ;   ,::,,::,..,
+==+=;:;;.  ;+==****+**###%%@@@@@%*,.,;:==:.  .:;;==+***++==:====== .:,..,::,,,:,,
+;===;;;,   :+=;;=++=****%@%%%%%#*+;,:=.;:,:,..,:;====++==;;,=;++==      ..,,,,,,,
+::::,.     ,+:::;=++++*#**+=+++=;;==== :::;:,.. ,,:;;;;;;::,;;+=*: .,:,    ,,,...
+,,.     .,  ==::;;+++++=;::,;;=+**+=+++***+;;;:,.. . ,::::::=;;=+   .:==;.   .,...
+     .,,.   .+=,,,==++=,...,::,,.. .. .:,..  ..:::,.  .::;;;;,:+.   ,,,.,;;.   .,,,.
+   ,,..   .  .=:,,;===;,.,,,,...,,::,,.....      ......:;,::,:+.    ...,,,,:,    ...
+ ...    ..    .;;,,;;:;::;=**+=;:;;=;;:,:;,.....,,,,..,::...:=.      . ...,,::,
+,..    .        ::,,:::::;;=++==;;:,,,,.,,,,,,,,..,,,,.,. .::             ..,,,:.
+..             ,;.,,,:::,,::::::,,.        .......,....  ,,:,       .,.    . .,.,.
+. .            .=, ...,::,,,,:::;;=;:..,:::,,........  .. ,+,         .,.      ....
+..              ;:.   ...,:::;;;=++++++===;;;:,...       .;=           ,,    .. ....
+                ,.:.      .:::;;;;;;==+=;;;;:,..        .;;:            .     .. ...
+                . .,         ....,:::::::,.,            .:,,                       .
+.                   .             ..    .               .,,.                       .
+.                     .                                 ...                    .</pre>
+          </header>
+
+          <!-- ---------- ABOUT ----------
+               content for this and the two sections below lives in cv.js
+               and is rendered at runtime. -->
+          <section class="block" id="about">
+            <h2><span class="hash">##</span> ABOUT</h2>
+            <p id="aboutText"></p>
+          </section>
+
+          <!-- ---------- EXPERIENCE ---------- -->
+          <section class="block" id="experience">
+            <h2><span class="hash">##</span> EXPERIENCE</h2>
+
+            <div id="experienceList"></div>
+          </section>
+
+          <!-- ---------- SKILLS ---------- -->
+          <section class="block" id="skills">
+            <h2><span class="hash">##</span> SKILLS</h2>
+            <div class="skills" id="skillsList"></div>
+          </section>
+
+          <!-- ---------- PROJECTS ----------
+               hidden until renderCV() finds entries in cv.js -->
+          <section class="block" id="projects" hidden>
+            <h2><span class="hash">##</span> PROJECTS</h2>
+            <div class="cards" id="projectList"></div>
+          </section>
+
+          <footer class="site-foot">
+            <div>
+              <a href="mailto:martin.pisacic@protonmail.com">email</a>
+              <a href="https://github.com/mpisacic" target="_blank">github</a>
+              <a href="martin_pisacic_resume.pdf" download>cv.pdf</a>
+            </div>
+            <div>
+              <button type="button" class="portfolio-footer-btn" id="reboot">↻ reboot terminal</button>
+              <button type="button" class="portfolio-footer-btn" id="play">Play a game</button>
+            </div>
+          </footer>
+
+        </main>
+
+        <div class="pong-container" id="pong-container" hidden>
+          <div id="pong-error" hidden>
+            <p id="pong-error-text"></p>
+            <button type="button" class="portfolio-footer-btn" id="pong-err-go-back">Go back</button>
+          </div>
+         
+          <canvas id="pong" hidden></canvas>
+        </div>
+
+        <!-- ---------- Screen effect overlays ---------- -->
+        <div class="glass" aria-hidden="true"></div>
+        <div class="scanlines" aria-hidden="true"></div>
+        <div class="flicker" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- right-hand strip of case: power lamp up top, badge at the bottom -->
+    <div class="chin">
+      <div class="led-container">
+        <div class="led" id="led"></div>
+      </div>
+      <div class="rainbow-container">
+        <div class="rainbow" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <p class="skip" id="skip" hidden>press <kbd>esc</kbd> to skip</p>
+</div>
+
+<script src="main.js" type="module"></script>
+</body>
+</html>
